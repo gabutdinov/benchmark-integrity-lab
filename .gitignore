@@ -1,0 +1,5 @@
+*.pq
+*.parquet
+credits.csv
+__pycache__/
+.venv/
