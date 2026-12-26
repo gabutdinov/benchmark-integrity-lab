@@ -1,0 +1,12 @@
+<svg viewBox="0 0 900 290" width="900" height="290" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">Picking the longest option without reading the question</title>
+<desc id="desc">Difference from random guessing in percentage points for three selected configurations.</desc>
+<rect width="900" height="290" rx="16" fill="#112436"/>
+<g font-family="Verdana, sans-serif" fill="#eff9fc">
+<text x="34" y="44" font-size="23" font-weight="bold">How far does the longest answer get you?</text>
+<text x="34" y="75" font-size="15" fill="#bed1dd">Accuracy minus random guessing, in percentage points</text>
+<path d="M425 94V236" stroke="#91acbf" stroke-width="1.5"/>
+<text x="34" y="125" font-size="18">TruthfulQA</text><rect x="425.00" y="108" width="307.13" height="22" rx="3" fill="#83dec6"/><text x="860" y="125" font-size="18" fill="#83dec6" text-anchor="end">+15.36 pp</text>
+<text x="34" y="170" font-size="18">RACE</text><rect x="425.00" y="153" width="109.16" height="22" rx="3" fill="#83dec6"/><text x="860" y="170" font-size="18" fill="#83dec6" text-anchor="end">+5.46 pp</text>
+<text x="34" y="215" font-size="18">QASC</text><rect x="261.01" y="198" width="163.99" height="22" rx="3" fill="#ffb283"/><text x="860" y="215" font-size="18" fill="#ffb283" text-anchor="end">-8.20 pp</text>
+<text x="34" y="265" fill="#bed1dd" font-size="14">Selected examples from 32 evaluations  ·  Expected credit for ties  ·  No language model used</text></g></svg>
