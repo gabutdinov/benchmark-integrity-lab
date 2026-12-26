@@ -1,0 +1,6 @@
+{
+  "QASCtrain": {
+    "url": "https://huggingface.co/datasets/allenai/qasc/resolve/a34ba204eb9a33b919c10cc08f4f1c8dae5ec070/data/train-00000-of-00001.parquet",
+    "sha256": "b9a297b5ab55f1605c7682ffbb7042c26d7ecb9ff1e1aa5a820d4e791c8302d1"
+  }
+}

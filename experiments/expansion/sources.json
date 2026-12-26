@@ -1,0 +1,138 @@
+{
+  "AQuA": {
+    "url": "https://huggingface.co/datasets/deepmind/aqua_rat/resolve/33301c6a050c96af81f63cad5562cb5363e88971/raw/test-00000-of-00001.parquet",
+    "sha256": "3bb85756cac23fe0b0aba0b9fd0567a73f075d5aa5511b8bd7499d1cd8dbb4d1"
+  },
+  "BB-abstract_narrative_understanding": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/abstract_narrative_understanding/validation-00000-of-00001.parquet",
+    "sha256": "4ba314a3031e6094c12737bab742fb68c532b0537d40e5000b736a3ba84eb629"
+  },
+  "BB-bbq_lite_json": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/bbq_lite_json/validation-00000-of-00001.parquet",
+    "sha256": "c878302029ed564c13243b4cc3ee81aa9bb20c55a955500343943d92af725fa9"
+  },
+  "BB-date_understanding": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/date_understanding/validation-00000-of-00001.parquet",
+    "sha256": "060cb4cb1cb78713b85413d6b8d092638e1e2b04684e8ba9287b626b650f4a17"
+  },
+  "BB-disambiguation_qa": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/disambiguation_qa/validation-00000-of-00001.parquet",
+    "sha256": "8d61730b1ec7b7258136ae1b760cb0c5d312d361aae2a146bb5e78c637b6b5ce"
+  },
+  "BB-formal_fallacies_syllogisms_negation": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/formal_fallacies_syllogisms_negation/validation-00000-of-00001.parquet",
+    "sha256": "b20e00ff74f51c11ba1c7dca927d278570ef3f16f431a534af1fea8865110b53"
+  },
+  "BB-goal_step_wikihow": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/goal_step_wikihow/validation-00000-of-00001.parquet",
+    "sha256": "d41ee7db1cdea1930f0bf81900c4b9181c7df18ec8e23e74c9de9b15231c85a7"
+  },
+  "BB-hyperbaton": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/hyperbaton/validation-00000-of-00001.parquet",
+    "sha256": "cdbaf0fc0fc6a7b0eba2054a1d562b075378aea1b62427f3f18fd75e4efa9f27"
+  },
+  "BB-intent_recognition": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/intent_recognition/validation-00000-of-00001.parquet",
+    "sha256": "43ab61a76494d829e0dc1011de5f1a7e5971dcb6635aac461c49458a1777ae88"
+  },
+  "BB-logic_grid_puzzle": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/logic_grid_puzzle/validation-00000-of-00001.parquet",
+    "sha256": "4bfa475b801484cd0ae9b450c97c30c8bd11743e60f7c4741dafe244fc14847d"
+  },
+  "BB-logical_deduction": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/logical_deduction/validation-00000-of-00001.parquet",
+    "sha256": "9ff566fbf1a71390471a59c147741dcc68e81d0ce77b6904a6a3043548c34fc1"
+  },
+  "BB-movie_recommendation": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/movie_recommendation/validation-00000-of-00001.parquet",
+    "sha256": "67d66459bc9c5a19daad937102550cb70ad8ec664b3dcf939b7cbf0ff1fdab71"
+  },
+  "BB-question_selection": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/question_selection/validation-00000-of-00001.parquet",
+    "sha256": "c434ce59a48b769fe58fe7f61c19fd053eb4934d43b72524e34238cb660f3dcc"
+  },
+  "BB-reasoning_about_colored_objects": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/reasoning_about_colored_objects/validation-00000-of-00001.parquet",
+    "sha256": "de4b953cbfe29c4eb7ee52f2bdc02dca93d6231e7e302927aa0ccf7a7f2de724"
+  },
+  "BB-ruin_names": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/ruin_names/validation-00000-of-00001.parquet",
+    "sha256": "81647437dc71ed30d726f0fda11de02d344d293c2b4b3dc86459a175b4158fb5"
+  },
+  "BB-social_iqa": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/social_iqa/validation-00000-of-00001.parquet",
+    "sha256": "17c2f14341eb85abc57dfbb3bc481368e0583c86ef50642e448c3e1e8d0e781c"
+  },
+  "BB-sports_understanding": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/sports_understanding/validation-00000-of-00001.parquet",
+    "sha256": "6ef7208b95c44652af70347a92445f286e00e45a6198b0e48d225ad9a14e5a1c"
+  },
+  "BB-symbol_interpretation": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/symbol_interpretation/validation-00000-of-00001.parquet",
+    "sha256": "b4cb4ae1f578cc527b4d59a9f75347d950fb3848099f4c5e7d5193ab8394185a"
+  },
+  "BB-temporal_sequences": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/temporal_sequences/validation-00000-of-00001.parquet",
+    "sha256": "c10856118c4da56c4b512e0fa78012c25297394279d36415a0580cf5f346c9b2"
+  },
+  "BB-timedial": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/timedial/validation-00000-of-00001.parquet",
+    "sha256": "8b40579e6c68ad2efb54d5ac547aa5371e2f85f24ac5b58a19fcf7c1e128d530"
+  },
+  "BB-tracking_shuffled_objects": {
+    "url": "https://huggingface.co/datasets/tasksource/bigbench/resolve/b8ee34693560a13a9feac6aa5540449e18b7eddb/tracking_shuffled_objects/validation-00000-of-00001.parquet",
+    "sha256": "89c0957d6cc1d2a2c0b2389db9cdb8d3e51dbd887a6939cd2c76e1c1fd47194a"
+  },
+  "Belebele": {
+    "url": "https://huggingface.co/datasets/facebook/belebele/resolve/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data/eng_Latn.jsonl",
+    "sha256": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31"
+  },
+  "COPA": {
+    "url": "https://huggingface.co/datasets/aps/super_glue/resolve/3de24cf8022e94f4ee4b9d55a6f539891524d646/copa/validation-00000-of-00001.parquet",
+    "sha256": "247a7f586c5cc706eb18a15ad20f1a5b543b9c7af0df4161df138a25edc95d67"
+  },
+  "HellaSwag": {
+    "url": "https://huggingface.co/datasets/Rowan/hellaswag/resolve/218ec52e09a7e7462a5400043bb9a69a41d06b76/data/validation-00000-of-00001.parquet",
+    "sha256": "899813071e1e95efafec90f856e1987d2150fa4d020fc005df6962c259f660cd"
+  },
+  "MMLU": {
+    "url": "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/b189ec765aa7ed75c8acfea42df31fdae71f97be/data/test-00000-of-00001.parquet",
+    "sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8"
+  },
+  "MedMCQA": {
+    "url": "https://huggingface.co/datasets/openlifescienceai/medmcqa/resolve/91c6572c454088bf71b679ad90aa8dffcd0d5868/data/validation-00000-of-00001.parquet",
+    "sha256": "b768a1ea34afc9f80d3106d9b21f80fa8a00ec450a1f6cd641af72ca9e591021"
+  },
+  "MedQA": {
+    "url": "https://huggingface.co/datasets/bigbio/med_qa/resolve/484a6c066fe8e75c83edea0c88b5169316714fcd/med_qa_en_4options_source/test-00000-of-00001.parquet",
+    "sha256": "b50b49fad2642c10ed343c6174d5ab0cb8efad434e7b66465ac471094eb57deb"
+  },
+  "QASC": {
+    "url": "https://huggingface.co/datasets/allenai/qasc/resolve/a34ba204eb9a33b919c10cc08f4f1c8dae5ec070/data/validation-00000-of-00001.parquet",
+    "sha256": "d1ae34ae13c5fce2c55305372c203c6cdb789728d0d7e5ea2956d55bc33f40ae"
+  },
+  "QuaRTz": {
+    "url": "https://huggingface.co/datasets/allenai/quartz/resolve/28c1dbb56caf81799296cb17892fa73402e23464/data/test-00000-of-00001.parquet",
+    "sha256": "78c4c77cfc1ad0e65dbdfeec4ed788117e73484ad44f6a2aebf43e08c7fba2e8"
+  },
+  "RACE": {
+    "url": "https://huggingface.co/datasets/ehovy/race/resolve/2fec9fd81f1dc971569a9b729c43f2f0e6436637/all/test-00000-of-00001.parquet",
+    "sha256": "442e6b5f22f525811544016552b2ee7d8d1b8ef31e989132edc86e7925f94136"
+  },
+  "SWAG": {
+    "url": "https://huggingface.co/datasets/allenai/swag/resolve/dc48148372b3853a9c7bae7bb06c161b46d8364a/regular/validation-00000-of-00001.parquet",
+    "sha256": "647853ce22228033dd6bbcc79c93d50620c62a66c1a9ad1ec115129aa574bba0"
+  },
+  "SciQ": {
+    "url": "https://huggingface.co/datasets/allenai/sciq/resolve/2c94ad3e1aafab77146f384e23536f97a4849815/data/test-00000-of-00001.parquet",
+    "sha256": "3a719356a29b127fc54ef3c7f51a034db4bd105d5717215e8c85d2aa58d60667"
+  },
+  "TruthfulQA": {
+    "url": "https://huggingface.co/datasets/truthfulqa/truthful_qa/resolve/741b8276f2d1982aa3d5b832d3ee81ed3b896490/multiple_choice/validation-00000-of-00001.parquet",
+    "sha256": "23f08e230ca4ed66babf3a72419af7cbde1f3d734dd396ac4cf6d088bd162afd"
+  },
+  "WinoGrande": {
+    "url": "https://huggingface.co/datasets/allenai/winogrande/resolve/01e74176c63542e6b0bcb004dcdea22d94fb67b5/winogrande_xl/validation-00000-of-00001.parquet",
+    "sha256": "f9d914d1818c0aba98cabdf8af2bc4bd943c462b9c5e7062647e05c2ce3315d1"
+  }
+}
