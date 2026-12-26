@@ -4,6 +4,20 @@
 
 This project measures how much information about the correct answer is present in the answer options alone, without using the question. It is an exploratory dataset diagnostic, not an LLM leaderboard or a new proof that models exploit these cues.
 
+[Explore the pilot on Hugging Face](https://huggingface.co/spaces/gabutdinov/benchmark-integrity-lab) · [See all 32 new results](experiments/expansion/README.md#scores) · [Download the expanded dashboard](https://github.com/gabutdinov/benchmark-integrity-lab/raw/refs/heads/main/docs/index.html)
+
+## What can you guess without seeing the question?
+
+![The longest option beats chance by 15.36 percentage points on TruthfulQA and 5.46 on RACE, but falls 8.20 points below chance on QASC.](docs/length.svg)
+
+The latest audit covers **65,463 questions across 13 configurations and 19 BIG-bench subtasks**. In each case the predictor sees only properties of the answer options. The three examples above illustrate the range of outcomes.
+
+QASC has eight choices per question. Picking the longest scored 4.30% on validation versus 12.50% chance. That led to a follow-up question. What happens if you choose an option **closest to the median length**? The rule scored 20.89% on validation and 18.28% on a separate set of 7,175 QASC training questions. Ties share credit. This is an exploratory association within one dataset.
+
+**Try it on a CPU.** [Reproduce the QASC check](experiments/expansion/#replicate) using two small data files, or [download the aggregate scores](experiments/expansion/scores.csv). The expanded dashboard is a single HTML file that opens locally. The hosted demo currently covers the pilot.
+
+**Contribute a replication.** [Open an issue](https://github.com/gabutdinov/benchmark-integrity-lab/issues/new) with your dataset revision, split, retained count and output. We especially welcome counterexamples and checks on new datasets. Please omit raw test questions.
+
 ## Pilot findings
 
 A classifier trained on the public MMLU-Pro test partition was evaluated without retraining on four external benchmark configurations. Exact normalized question-stem duplicates were removed before fitting and scoring.
@@ -22,7 +36,7 @@ Within MMLU-Pro, the source-family transfer check compared models trained on thr
 
 A separate, exploratory OpenBookQA check evaluated the longest-answer rule on all three splits, deduplicating across them. It scored 43.89% on train (4,697), 41.87% on validation (486), and 35.92% on test (473), against 25% chance. This length bias has been described before; this check is a replication on a pinned public revision, not a novel discovery.
 
-## Reproduce
+## Reproduce the pilot
 
 Python 3.11+, curl, and a CPU. Dependencies are pinned in `experiments/cross-benchmark/requirements.txt`.
 
