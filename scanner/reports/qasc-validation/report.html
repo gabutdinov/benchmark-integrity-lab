@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>qasc-validation · Benchmark Integrity Scanner</title><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f4f4;color:#162f39;font:15px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:30px 22px;overflow-wrap:anywhere}
+header,section,aside{border-radius:16px;padding:26px 30px}
+header{background:linear-gradient(112deg,#102935,#124548);color:white}
+.brand{font-weight:650;color:#b7ede2;display:flex;align-items:center;gap:10px}
+.logo{letter-spacing:2px;font-size:15px;color:#63d8b9}
+.version{margin-left:auto;font:13px monospace}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.18;margin:22px 0 6px;letter-spacing:-.04em}
+header p{color:#d1e4e7}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;border-top:1px solid #ffffff38;padding-top:16px;margin-top:24px;font-size:14px;color:#bed7da}
+.stats b{display:block;color:white;font-size:27px;line-height:1.3}
+aside{margin-top:15px;padding:15px 22px;color:#67451e;background:#fff6e6;border:1px solid #ead5b3;font-size:14px}
+section{margin-top:16px;background:white;border:1px solid #d8e3e5;min-width:0}
+h2{font-size:23px;letter-spacing:-.035em} h3{font-size:16px;margin-top:20px}
+section p,ul{margin:7px 0 12px;color:#465e68;font-size:14px}ul{padding:0;list-style:none}li{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}
+th,td{text-align:right;padding:13px 9px;border-bottom:1px solid #e0e9ec;white-space:nowrap}
+th:first-child{text-align:left;white-space:normal}
+thead{color:#46606b;font-size:12px;background:#eef4f5}
+tbody th{font-weight:650}
+small{display:block;font-weight:400;color:#536975;font-size:12px;margin-top:3px}
+.up{--tone:#08705f}.down{--tone:#a54721}.off{--tone:#66767c}
+strong{color:var(--tone)}
+.track{position:relative;margin:5px 0 0 auto;width:114px;height:7px;border-radius:4px;background:#edf2f4}
+.track i{position:absolute;background:var(--tone);height:100%;border-radius:2px}
+.track:after{content:"";position:absolute;left:50%;height:13px;top:-3px;width:1px;background:#536975}
+.pair{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.markers{font-size:13px}.markers th,.markers td{padding:9px 5px}
+pre{background:#edf3f5;padding:16px;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 monospace}
+footer{font-size:13px;text-align:center;color:#506771;margin:22px 0 0}
+@media(max-width:950px){
+.pair{grid-template-columns:1fr;gap:0}
+.signals,.signals tbody,.signals tr,.signals th{display:block}
+.signals thead{display:none}
+.signals tr{margin-bottom:12px;border:1px solid #dce5e7;border-radius:9px;overflow:hidden}
+.signals th{padding:11px;background:#f2f6f7}
+.signals td{display:flex;align-items:center;gap:6px;border:0;padding:5px 11px;flex-wrap:wrap}
+.signals td:before{content:attr(data-label);margin-right:auto;color:#46606b;font-size:13px}
+.signals small{margin:0}.track{margin:0;width:78px}
+}
+@media(max-width:600px){
+main{padding:10px}header,section,aside{padding:16px}
+.stats{grid-template-columns:1fr 1fr}.brand{font-size:12px}
+.markers,.markers thead{font-size:11px}.markers td,.markers th{padding:6px 2px}
+}
+@media print{main{padding:0}header,.track,aside{print-color-adjust:exact}tr,pre,aside{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><div class="brand"><span class="logo" aria-hidden="true">▂▅▇</span> Benchmark Integrity Scanner <span class="version">v0.1.1</span></div>
+<h1>qasc-validation</h1>
+<p>How much does a fixed choice rule change accuracy when it sees only the answer options?</p>
+<div class="stats">
+<div><b>926</b>Scored of 926</div>
+<div><b>12.50%</b>Uniform baseline</div>
+<div><b>103</b>Groups</div>
+<div><b>0</b>Excluded rows</div>
+</div></header>
+<aside><b>Exploratory audit.</b> No model was run. These associations cannot establish model behavior or causality.
+The window rules were informed by QASC. Intervals omit adjustments for rule selection, multiple comparisons and dependencies outside the chosen groups. </aside>
+<section><h2>Rule effects</h2>
+<p>Ranked by absolute lift across all scored rows. Lift is accuracy minus 12.50% in percentage points (pp).
+Bars share a scale from −15.71 to +15.71 pp, centered on zero.
+Support counts rows where the rule applied before fallback.</p>
+<table class="signals"><thead><tr><th scope="col">Rule</th><th scope="col">Lift</th>
+<th scope="col">95% interval (pp)</th><th scope="col">Accuracy</th><th scope="col">Support</th><th scope="col">Unique sets</th></tr></thead>
+<tbody><tr data-rule="length_window" class="up">
+<th scope="row">Length window<small>Most other options within ±50% of candidate character length</small></th>
+<td data-label="Lift"><strong data-value="lift">+15.71 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:50.0000%;width:50.0000%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">+13.87 to +17.56</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">28.21%</span></td>
+<td data-label="Support"><span data-value="support">926</span><small>100.00%</small></td>
+<td data-label="Unique sets"><span data-value="unique">28.21%</span></td></tr><tr data-rule="length_word_window" class="up">
+<th scope="row">Length word window<small>Same character window plus ±2 whitespace words</small></th>
+<td data-label="Lift"><strong data-value="lift">+14.25 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:50.0000%;width:45.3449%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">+12.33 to +16.17</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">26.75%</span></td>
+<td data-label="Support"><span data-value="support">926</span><small>100.00%</small></td>
+<td data-label="Unique sets"><span data-value="unique">26.75%</span></td></tr><tr data-rule="shortest" class="down">
+<th scope="row">Shortest<small>Shortest normalized character length</small></th>
+<td data-label="Lift"><strong data-value="lift">-8.62 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:22.5519%;width:27.4481%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">-9.63 to -7.52</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">3.88%</span></td>
+<td data-label="Support"><span data-value="support">926</span><small>100.00%</small></td>
+<td data-label="Unique sets"><span data-value="unique">3.88%</span></td></tr><tr data-rule="longest" class="down">
+<th scope="row">Longest<small>Longest normalized character length</small></th>
+<td data-label="Lift"><strong data-value="lift">-8.40 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:23.2622%;width:26.7378%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">-9.38 to -7.28</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">4.10%</span></td>
+<td data-label="Support"><span data-value="support">926</span><small>100.00%</small></td>
+<td data-label="Unique sets"><span data-value="unique">4.10%</span></td></tr><tr data-rule="median" class="up">
+<th scope="row">Median<small>Nearest median character length</small></th>
+<td data-label="Lift"><strong data-value="lift">+8.17 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:50.0000%;width:25.9964%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">+6.96 to +9.34</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">20.67%</span></td>
+<td data-label="Support"><span data-value="support">926</span><small>100.00%</small></td>
+<td data-label="Unique sets"><span data-value="unique">20.67%</span></td></tr><tr data-rule="unique_uppercase" class="down">
+<th scope="row">Unique uppercase<small>Unique option containing an uppercase character; otherwise uniform</small></th>
+<td data-label="Lift"><strong data-value="lift">-1.53 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:45.1456%;width:4.8544%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">-2.58 to -0.36</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">10.97%</span></td>
+<td data-label="Support"><span data-value="support">313</span><small>33.80%</small></td>
+<td data-label="Unique sets"><span data-value="unique">10.97%</span></td></tr><tr data-rule="unique_digit" class="down">
+<th scope="row">Unique digit<small>Unique option containing a decimal digit; otherwise uniform</small></th>
+<td data-label="Lift"><strong data-value="lift">-0.96 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:46.9499%;width:3.0501%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">-1.47 to -0.34</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">11.54%</span></td>
+<td data-label="Support"><span data-value="support">103</span><small>11.12%</small></td>
+<td data-label="Unique sets"><span data-value="unique">11.54%</span></td></tr><tr data-rule="last" class="down">
+<th scope="row">Last<small>Choose last position</small></th>
+<td data-label="Lift"><strong data-value="lift">-0.62 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:48.0239%;width:1.9761%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">-2.44 to +1.42</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">11.88%</span></td>
+<td data-label="Support"><span data-value="support">926</span><small>100.00%</small></td>
+<td data-label="Unique sets"><span data-value="unique">11.88%</span></td></tr><tr data-rule="first" class="up">
+<th scope="row">First<small>Choose first position</small></th>
+<td data-label="Lift"><strong data-value="lift">+0.57 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:50.0000%;width:1.8043%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">-1.36 to +2.48</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">13.07%</span></td>
+<td data-label="Support"><span data-value="support">926</span><small>100.00%</small></td>
+<td data-label="Unique sets"><span data-value="unique">13.07%</span></td></tr><tr data-rule="unique_terminal_punctuation" class="up">
+<th scope="row">Unique terminal punctuation<small>Unique option ending with .?!; otherwise uniform</small></th>
+<td data-label="Lift"><strong data-value="lift">+0.28 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:50.0000%;width:0.9021%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">-0.16 to +0.78</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">12.78%</span></td>
+<td data-label="Support"><span data-value="support">27</span><small>2.92%</small></td>
+<td data-label="Unique sets"><span data-value="unique">12.78%</span></td></tr><tr data-rule="unique_leading_whitespace" class="off">
+<th scope="row">Unique leading whitespace<small>Unique raw option with leading whitespace; otherwise uniform</small></th>
+<td data-label="Lift"><strong data-value="lift">+0.00 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:50.0000%;width:0.0000%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">+0.00 to +0.00</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">12.50%</span></td>
+<td data-label="Support"><span data-value="support">0</span><small>0.00%</small></td>
+<td data-label="Unique sets"><span data-value="unique">12.50%</span></td></tr><tr data-rule="unique_trailing_whitespace" class="off">
+<th scope="row">Unique trailing whitespace<small>Unique raw option with trailing whitespace; otherwise uniform</small></th>
+<td data-label="Lift"><strong data-value="lift">+0.00 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:50.0000%;width:0.0000%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">+0.00 to +0.00</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">12.50%</span></td>
+<td data-label="Support"><span data-value="support">0</span><small>0.00%</small></td>
+<td data-label="Unique sets"><span data-value="unique">12.50%</span></td></tr><tr data-rule="unique_unicode_format_control" class="off">
+<th scope="row">Unique Unicode format control<small>Unique option containing a Unicode Cf character; otherwise uniform</small></th>
+<td data-label="Lift"><strong data-value="lift">+0.00 pp</strong>
+<div class="track" aria-hidden="true"><i style="left:50.0000%;width:0.0000%"></i></div></td>
+<td data-label="95% interval (pp)"><span data-value="interval">+0.00 to +0.00</span></td>
+<td data-label="Accuracy"><span data-value="accuracy">12.50%</span></td>
+<td data-label="Support"><span data-value="support">0</span><small>0.00%</small></td>
+<td data-label="Unique sets"><span data-value="unique">12.50%</span></td></tr></tbody></table>
+<p>Tied winners split credit equally. Unique markers fall back to uniform choice unless exactly one option qualifies.
+Unique sets shows accuracy after dropping all rows in repeated sets. Zero support means uniform fallback throughout. A dash means unavailable.</p>
+<p>Paired percentile intervals use 2,000 bootstrap draws over 103 groups. All rows in each selected group stay together. Each row has equal weight. Grouping · Explicit group field: fact1. Seed 17.</p></section>
+<div class="pair">
+<section><h2>Marker support</h2><p>Accuracy and uniform baseline on covered rows only. Small counts can produce extreme percentages.</p>
+<table class="markers"><thead><tr><th>Unique marker</th><th>Rows</th><th>Accuracy</th><th>Chance</th></tr></thead><tbody><tr><th scope="row">Uppercase</th><td>313</td><td>7.99%</td><td>12.50%</td></tr><tr><th scope="row">Digit</th><td>103</td><td>3.88%</td><td>12.50%</td></tr><tr><th scope="row">Terminal punctuation</th><td>27</td><td>22.22%</td><td>12.50%</td></tr><tr><th scope="row">Leading whitespace</th><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">Trailing whitespace</th><td>0</td><td>—</td><td>—</td></tr><tr><th scope="row">Unicode format control</th><td>0</td><td>—</td><td>—</td></tr></tbody></table></section>
+<section><h2>Data checks</h2><p><b>0</b> rows in <b>0</b> repeated groups share a normalized stem and the same unordered choices.
+<b>0</b> groups disagree on the keyed text. Removing all repeated groups leaves <b>926</b> rows.
+This check misses near duplicates.</p><p><b>Exclusions</b> · None</p>
+<h3>Gold counts by position</h3><p>Positions start at #1 in display order.</p><ul><li><b>8 choices</b> · 926 rows<br>#1 <b>121</b> &nbsp; #2 <b>103</b> &nbsp; #3 <b>122</b> &nbsp; #4 <b>111</b> &nbsp; #5 <b>120</b> &nbsp; #6 <b>104</b> &nbsp; #7 <b>135</b> &nbsp; #8 <b>110</b></li></ul>
+</section></div>
+<section><h2>Reproduce this audit</h2><p>numpy 2.3.5 · pyarrow 25.0.1 · python 3.12.16 · requested draws 2,000 · completed 2,000</p>
+<pre>{
+  &quot;dataset&quot;: &quot;allenai/qasc&quot;,
+  &quot;file&quot;: &quot;data/validation-00000-of-00001.parquet&quot;,
+  &quot;revision&quot;: &quot;a34ba204eb9a33b919c10cc08f4f1c8dae5ec070&quot;,
+  &quot;schema&quot;: {
+    &quot;answer_field&quot;: &quot;answerKey&quot;,
+    &quot;answer_type&quot;: &quot;label&quot;,
+    &quot;choices_field&quot;: &quot;choices&quot;,
+    &quot;group_field&quot;: &quot;fact1&quot;,
+    &quot;question_field&quot;: &quot;question&quot;
+  },
+  &quot;sha256&quot;: &quot;d1ae34ae13c5fce2c55305372c203c6cdb789728d0d7e5ea2956d55bc33f40ae&quot;,
+  &quot;type&quot;: &quot;hugging_face&quot;,
+  &quot;url&quot;: &quot;https://huggingface.co/datasets/allenai/qasc/resolve/a34ba204eb9a33b919c10cc08f4f1c8dae5ec070/data/validation-00000-of-00001.parquet&quot;
+}</pre></section>
+<footer>Generated locally · Aggregate results only · Check metadata and small groups before sharing.</footer>
+</main></body></html>

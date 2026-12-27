@@ -1,0 +1,276 @@
+{
+  "clusters": 103,
+  "duplicates": {
+    "conflicting_gold_groups": 0,
+    "groups": 0,
+    "rows": 0
+  },
+  "excluded_rows": 0,
+  "exclusions": {},
+  "group_policy": "Explicit group field: fact1",
+  "input_rows": 926,
+  "limitations": [
+    "Exploratory fixed rules, no model inference",
+    "Expected fractional tie credit",
+    "Intervals are descriptive, no multiplicity correction",
+    "Exact normalized stem + choice-set duplicate check; no semantic deduplication"
+  ],
+  "metrics": {
+    "chance": {
+      "accuracy": 0.125,
+      "coverage": 1.0,
+      "covered_accuracy": 0.125,
+      "covered_chance": 0.125,
+      "covered_n": 926,
+      "description": "Uniform choice, per item",
+      "lift": 0.0,
+      "lift_ci95": [
+        0.0,
+        0.0
+      ],
+      "unique_choice_set_accuracy": 0.125,
+      "unique_choice_set_lift": 0.0
+    },
+    "first": {
+      "accuracy": 0.1306695464362851,
+      "coverage": 1.0,
+      "covered_accuracy": 0.1306695464362851,
+      "covered_chance": 0.125,
+      "covered_n": 926,
+      "description": "Choose first position",
+      "lift": 0.005669546436285089,
+      "lift_ci95": [
+        -0.013647063563993795,
+        0.02483730302650266
+      ],
+      "unique_choice_set_accuracy": 0.1306695464362851,
+      "unique_choice_set_lift": 0.005669546436285098
+    },
+    "last": {
+      "accuracy": 0.11879049676025918,
+      "coverage": 1.0,
+      "covered_accuracy": 0.11879049676025918,
+      "covered_chance": 0.125,
+      "covered_n": 926,
+      "description": "Choose last position",
+      "lift": -0.006209503239740816,
+      "lift_ci95": [
+        -0.024447956982893607,
+        0.014178597670949193
+      ],
+      "unique_choice_set_accuracy": 0.11879049676025918,
+      "unique_choice_set_lift": -0.006209503239740821
+    },
+    "length_window": {
+      "accuracy": 0.2821132880798108,
+      "coverage": 1.0,
+      "covered_accuracy": 0.2821132880798108,
+      "covered_chance": 0.125,
+      "covered_n": 926,
+      "description": "Most other options within \u00b150% of candidate character length",
+      "lift": 0.1571132880798108,
+      "lift_ci95": [
+        0.13871809422646067,
+        0.17555397897064845
+      ],
+      "unique_choice_set_accuracy": 0.2821132880798108,
+      "unique_choice_set_lift": 0.15711328807981076
+    },
+    "length_word_window": {
+      "accuracy": 0.2674856011519079,
+      "coverage": 1.0,
+      "covered_accuracy": 0.2674856011519079,
+      "covered_chance": 0.125,
+      "covered_n": 926,
+      "description": "Same character window plus \u00b12 whitespace words",
+      "lift": 0.1424856011519079,
+      "lift_ci95": [
+        0.12330211312835614,
+        0.16172825456589926
+      ],
+      "unique_choice_set_accuracy": 0.2674856011519079,
+      "unique_choice_set_lift": 0.14248560115190784
+    },
+    "longest": {
+      "accuracy": 0.04098272138228942,
+      "coverage": 1.0,
+      "covered_accuracy": 0.04098272138228942,
+      "covered_chance": 0.125,
+      "covered_n": 926,
+      "description": "Longest normalized character length",
+      "lift": -0.08401727861771058,
+      "lift_ci95": [
+        -0.09379343395113375,
+        -0.07276776418708565
+      ],
+      "unique_choice_set_accuracy": 0.04098272138228942,
+      "unique_choice_set_lift": -0.08401727861771059
+    },
+    "median": {
+      "accuracy": 0.2066877506942302,
+      "coverage": 1.0,
+      "covered_accuracy": 0.2066877506942302,
+      "covered_chance": 0.125,
+      "covered_n": 926,
+      "description": "Nearest median character length",
+      "lift": 0.0816877506942302,
+      "lift_ci95": [
+        0.06961444418985453,
+        0.09336092402874113
+      ],
+      "unique_choice_set_accuracy": 0.2066877506942302,
+      "unique_choice_set_lift": 0.08168775069423018
+    },
+    "shortest": {
+      "accuracy": 0.03875089992800576,
+      "coverage": 1.0,
+      "covered_accuracy": 0.03875089992800576,
+      "covered_chance": 0.125,
+      "covered_n": 926,
+      "description": "Shortest normalized character length",
+      "lift": -0.08624910007199424,
+      "lift_ci95": [
+        -0.0963312064783908,
+        -0.07523651484569531
+      ],
+      "unique_choice_set_accuracy": 0.03875089992800576,
+      "unique_choice_set_lift": -0.08624910007199425
+    },
+    "unique_digit": {
+      "accuracy": 0.11541576673866091,
+      "coverage": 0.11123110151187905,
+      "covered_accuracy": 0.038834951456310676,
+      "covered_chance": 0.125,
+      "covered_n": 103,
+      "description": "Unique option containing a decimal digit; otherwise uniform",
+      "lift": -0.009584233261339087,
+      "lift_ci95": [
+        -0.014665074161867337,
+        -0.0034482537716378444
+      ],
+      "unique_choice_set_accuracy": 0.11541576673866091,
+      "unique_choice_set_lift": -0.009584233261339092
+    },
+    "unique_leading_whitespace": {
+      "accuracy": 0.125,
+      "coverage": 0.0,
+      "covered_accuracy": null,
+      "covered_chance": null,
+      "covered_n": 0,
+      "description": "Unique raw option with leading whitespace; otherwise uniform",
+      "lift": 0.0,
+      "lift_ci95": [
+        0.0,
+        0.0
+      ],
+      "unique_choice_set_accuracy": 0.125,
+      "unique_choice_set_lift": 0.0
+    },
+    "unique_terminal_punctuation": {
+      "accuracy": 0.12783477321814254,
+      "coverage": 0.029157667386609073,
+      "covered_accuracy": 0.2222222222222222,
+      "covered_chance": 0.125,
+      "covered_n": 27,
+      "description": "Unique option ending with .?!; otherwise uniform",
+      "lift": 0.0028347732181425445,
+      "lift_ci95": [
+        -0.0015860900385524187,
+        0.007804156968784226
+      ],
+      "unique_choice_set_accuracy": 0.12783477321814254,
+      "unique_choice_set_lift": 0.002834773218142549
+    },
+    "unique_trailing_whitespace": {
+      "accuracy": 0.125,
+      "coverage": 0.0,
+      "covered_accuracy": null,
+      "covered_chance": null,
+      "covered_n": 0,
+      "description": "Unique raw option with trailing whitespace; otherwise uniform",
+      "lift": 0.0,
+      "lift_ci95": [
+        0.0,
+        0.0
+      ],
+      "unique_choice_set_accuracy": 0.125,
+      "unique_choice_set_lift": 0.0
+    },
+    "unique_unicode_format_control": {
+      "accuracy": 0.125,
+      "coverage": 0.0,
+      "covered_accuracy": null,
+      "covered_chance": null,
+      "covered_n": 0,
+      "description": "Unique option containing a Unicode Cf character; otherwise uniform",
+      "lift": 0.0,
+      "lift_ci95": [
+        0.0,
+        0.0
+      ],
+      "unique_choice_set_accuracy": 0.125,
+      "unique_choice_set_lift": 0.0
+    },
+    "unique_uppercase": {
+      "accuracy": 0.10974622030237581,
+      "coverage": 0.33801295896328293,
+      "covered_accuracy": 0.07987220447284345,
+      "covered_chance": 0.125,
+      "covered_n": 313,
+      "description": "Unique option containing an uppercase character; otherwise uniform",
+      "lift": -0.01525377969762419,
+      "lift_ci95": [
+        -0.025824521149241816,
+        -0.0035552189373037803
+      ],
+      "unique_choice_set_accuracy": 0.10974622030237581,
+      "unique_choice_set_lift": -0.01525377969762419
+    }
+  },
+  "n": 926,
+  "option_counts": {
+    "8": 926
+  },
+  "position_distribution": {
+    "8": {
+      "gold_counts": [
+        121,
+        103,
+        122,
+        111,
+        120,
+        104,
+        135,
+        110
+      ],
+      "n": 926
+    }
+  },
+  "requested_resamples": 2000,
+  "resamples": 2000,
+  "runtime": {
+    "numpy": "2.3.5",
+    "pyarrow": "25.0.1",
+    "python": "3.12.16"
+  },
+  "seed": 17,
+  "source": {
+    "dataset": "allenai/qasc",
+    "file": "data/validation-00000-of-00001.parquet",
+    "revision": "a34ba204eb9a33b919c10cc08f4f1c8dae5ec070",
+    "schema": {
+      "answer_field": "answerKey",
+      "answer_type": "label",
+      "choices_field": "choices",
+      "group_field": "fact1",
+      "question_field": "question"
+    },
+    "sha256": "d1ae34ae13c5fce2c55305372c203c6cdb789728d0d7e5ea2956d55bc33f40ae",
+    "type": "hugging_face",
+    "url": "https://huggingface.co/datasets/allenai/qasc/resolve/a34ba204eb9a33b919c10cc08f4f1c8dae5ec070/data/validation-00000-of-00001.parquet"
+  },
+  "title": "qasc-validation",
+  "unique_choice_set_n": 926,
+  "version": "0.1.1",
+  "warnings": []
+}
