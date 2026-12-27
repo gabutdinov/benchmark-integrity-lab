@@ -6,6 +6,17 @@ This project measures how much information about the correct answer is present i
 
 [Explore the pilot on Hugging Face](https://huggingface.co/spaces/gabutdinov/benchmark-integrity-lab) · [See all 32 new results](experiments/expansion/README.md#scores) · [Download the expanded dashboard](https://github.com/gabutdinov/benchmark-integrity-lab/raw/refs/heads/main/docs/index.html)
 
+## Run Benchmark Integrity Scanner
+
+[Scanner 0.1.1](scanner/) checks a multiple-choice dataset for option-only shortcuts and exact repeats. It writes a standalone HTML report and aggregate JSON. Use a fresh Python 3.11+ environment from the repository root.
+
+```sh
+python -m pip install "./scanner[parquet]"
+benchmark-integrity audit --preset qasc-validation --out qasc-report
+```
+
+Open `qasc-report/report.html` or [download the example](https://github.com/gabutdinov/benchmark-integrity-lab/raw/refs/heads/main/scanner/reports/qasc-validation/report.html). This single-split audit keeps all 926 validation rows. The expansion below uses a different duplicate filter. You can also [audit local JSONL or Parquet files offline](scanner/README.md#offline-example).
+
 ## What can you guess without seeing the question?
 
 ![The longest option beats chance by 15.36 percentage points on TruthfulQA and 5.46 on RACE, but falls 8.20 points below chance on QASC.](docs/length.svg)
