@@ -1,0 +1,22 @@
+name: Audit changed multiple-choice datasets
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      # Replace the placeholder with a reviewed 40-character commit SHA containing the action.
+      - uses: gabutdinov/benchmark-integrity-lab/scanner/action@REPLACE_WITH_REVIEWED_COMMIT_SHA
+        with:
+          directory: datasets
+          question-field: question
+          choices-field: choices
+          answer-field: answer
+          answer-type: index
+          # To gate, uncomment both inputs. Exactly 5% passes.
+          # fail-on: excluded-rate
+          # max-excluded-fraction: '0.05'
