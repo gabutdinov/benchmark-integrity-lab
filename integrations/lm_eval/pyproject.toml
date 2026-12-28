@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "benchmark-integrity-lm-eval"
+dynamic = ["version"]
+description = "Local option-only audit for trusted ARC-Easy and HellaSwag tasks"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["benchmark-integrity-scanner==0.1.1", "lm-eval==0.4.13"]
+
+[tool.setuptools]
+packages = ["benchmark_integrity_lm_eval"]
+
+[tool.setuptools.dynamic]
+version = {attr = "benchmark_integrity_lm_eval.__version__"}
