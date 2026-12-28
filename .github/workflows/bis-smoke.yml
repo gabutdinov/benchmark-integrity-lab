@@ -1,0 +1,98 @@
+name: BIS isolated smoke
+on:
+  pull_request:
+    branches: [bis-review-6a98dbc]
+    types: [opened]
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    if: >-
+      github.repository == 'gabutdinov/benchmark-integrity-lab' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'bis-fixtures-6a98dbc' &&
+      github.event.pull_request.user.login == 'gabutdinov' &&
+      github.actor == 'gabutdinov' && github.triggering_actor == 'gabutdinov'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        include:
+          - {case: report,    dir: mixed/valid, mode: never,         limit: '',     code: '0', pairs: '2'}
+          - {case: threshold, dir: mixed/valid, mode: excluded-rate, limit: '0.24', code: '1', pairs: '2'}
+          - {case: invalid,   dir: mixed,       mode: excluded-rate, limit: '0.24', code: '2', pairs: '2'}
+          - {case: small,     dir: tiny,        mode: never,         limit: '',     code: '0', pairs: '0'}
+    name: Smoke / ${{ matrix.case }}
+    steps:
+      - id: audit
+        uses: gabutdinov/benchmark-integrity-lab/scanner/action@6a98dbc6da1f8e7887e8b272a7ea96fda4abb921
+        continue-on-error: true
+        with:
+          directory: bis-smoke/${{ matrix.dir }}
+          fail-on: ${{ matrix.mode }}
+          max-excluded-fraction: ${{ matrix.limit }}
+
+      - name: Require the exact fixture tree, outcome and outputs
+        env:
+          CODE: ${{ steps.audit.outputs.exit-code }}
+          EXPECT: ${{ matrix.code }}
+          OUTCOME: ${{ steps.audit.outcome }}
+          PAIRS: ${{ steps.audit.outputs.reports }}
+          EXPECT_PAIRS: ${{ matrix.pairs }}
+          ID: ${{ steps.audit.outputs.artifact-id }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$(git -C bis-pr rev-list -1 --parents HEAD)" == "$GITHUB_SHA $BASE_SHA $HEAD_SHA" ]]
+          [[ "$(git -C bis-pr rev-parse HEAD:bis-smoke)" == 0cce5c3632a47bd3ae8cda33ce9f984a50f8bc1d ]]
+          [[ -z "$(git -C bis-pr ls-tree "$BASE_SHA" -- bis-smoke)" ]]
+          git -C bis-pr diff --quiet --no-ext-diff --no-textconv "$BASE_SHA" HEAD -- . ':(exclude)bis-smoke'
+          [[ "$CODE" == "$EXPECT" && "$PAIRS" == "$EXPECT_PAIRS" ]]
+          if [[ "$EXPECT" == 0 ]]; then
+            [[ "$OUTCOME" == success ]]
+          else
+            [[ "$OUTCOME" == failure ]]
+          fi
+          if [[ "$PAIRS" == 0 ]]; then
+            [[ -z "$ID" ]]
+          else
+            [[ "$ID" =~ ^[1-9][0-9]*$ ]]
+          fi
+
+      - name: Retrieve this job's artifact by ID
+        if: matrix.pairs != '0'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: ${{ steps.audit.outputs.artifact-id }}
+          merge-multiple: true
+          digest-mismatch: error
+          path: ${{ runner.temp }}/bis-proof
+
+      - name: Check downloaded JSON and HTML pairs
+        if: matrix.pairs != '0'
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+
+          root = Path(os.environ["RUNNER_TEMP"]) / "bis-proof"
+          expected = set()
+          for name, total, lost in [("control.parquet", 20, 0), ("fraction.jsonl", 40, 10)]:
+              path = "bis-smoke/mixed/valid/" + name
+              key = hashlib.sha256(path.encode()).hexdigest()[:16]
+              digest = hashlib.sha256((Path("bis-pr") / path).read_bytes()).hexdigest()
+              folder = root / ("file-" + key)
+              report, page = folder / "report.json", folder / "report.html"
+              expected.update((folder, report, page))
+              raw, html = report.read_text(), page.read_text()
+              r = json.loads(raw)
+              assert r["source"]["sha256"] == digest and digest in html
+              assert [r["input_rows"], r["excluded_rows"], r["n"]] == [total, lost, total - lost]
+              assert r["metrics"] and "</html>" in html
+              assert "BIS_CANARY" not in raw + html
+          assert set(root.rglob("*")) == expected and not any(p.is_symlink() for p in expected)
+          PY
