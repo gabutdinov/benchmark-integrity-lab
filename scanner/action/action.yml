@@ -1,0 +1,95 @@
+name: Benchmark Integrity Scanner
+description: Audit changed local multiple-choice files on a pull request without model inference
+inputs:
+  directory:
+    description: Relative dataset directory in the PR repository
+    default: datasets
+  question-field:
+    description: Dotted field path to the question
+    default: question
+  choices-field:
+    description: Dotted field path to the choices
+    default: choices
+  answer-field:
+    description: Dotted field path to the answer
+    default: answer
+  answer-type:
+    description: One of index, label or text
+    default: index
+  group-field:
+    description: Optional dotted path to an integer or string group ID
+    default: ''
+  fail-on:
+    description: never for reporting only, excluded-rate to gate on exclusions
+    default: never
+  max-excluded-fraction:
+    description: Inclusive maximum in [0, 1], required only for excluded-rate
+    default: ''
+outputs:
+  exit-code:
+    description: '0 success, 1 threshold exceeded, 2 input, safety or infrastructure error'
+    value: ${{ steps.gate.outputs.exit-code }}
+  reports:
+    description: Number of pairs eligible for upload
+    value: ${{ steps.audit.outputs.reports }}
+  artifact-id:
+    description: Uploaded artifact identifier if present
+    value: ${{ steps.upload.outputs.artifact-id }}
+runs:
+  using: composite
+  steps:
+    - id: checkout
+      if: ${{ github.event_name == 'pull_request' }}
+      uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      with:
+        path: bis-pr
+        ref: ${{ github.sha }}
+        fetch-depth: 2
+        persist-credentials: false
+        submodules: false
+        lfs: false
+        set-safe-directory: false
+    - id: audit
+      if: ${{ steps.checkout.outcome == 'success' }}
+      shell: bash
+      env:
+        BIS_DIRECTORY: ${{ inputs.directory }}
+        BIS_QUESTION: ${{ inputs.question-field }}
+        BIS_CHOICES: ${{ inputs.choices-field }}
+        BIS_ANSWER: ${{ inputs.answer-field }}
+        BIS_TYPE: ${{ inputs.answer-type }}
+        BIS_GROUP: ${{ inputs.group-field }}
+        BIS_FAIL_ON: ${{ inputs.fail-on }}
+        BIS_MAX: ${{ inputs.max-excluded-fraction }}
+      run: |
+        status=0
+        python3 -I "$GITHUB_ACTION_PATH/audit.py" || status=$?
+        printf 'status=%s\n' "$status" >> "$GITHUB_OUTPUT"
+    - id: upload
+      if: ${{ steps.audit.outputs.reports != '' && steps.audit.outputs.reports != '0' }}
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+      with:
+        name: bis-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.audit.outputs.batch }}
+        path: |
+          ${{ steps.audit.outputs.artifact_dir }}/*/report.json
+          ${{ steps.audit.outputs.artifact_dir }}/*/report.html
+        include-hidden-files: false
+        if-no-files-found: error
+        retention-days: 3
+    - id: gate
+      if: ${{ !cancelled() }}
+      shell: bash
+      env:
+        AUDIT_STATUS: ${{ steps.audit.outputs.status }}
+        REPORT_COUNT: ${{ steps.audit.outputs.reports }}
+        UPLOAD_OUTCOME: ${{ steps.upload.outcome }}
+      run: |
+        code=2
+        if [[ "$AUDIT_STATUS" =~ ^[012]$ && "$REPORT_COUNT" =~ ^[0-9]+$ ]]; then
+          if [[ ( "$REPORT_COUNT" != 0 && "$UPLOAD_OUTCOME" == success ) || ( "$REPORT_COUNT" == 0 && "$UPLOAD_OUTCOME" == skipped ) ]]; then
+            code=$AUDIT_STATUS
+          fi
+        fi
+        printf 'exit-code=%s\n' "$code" >> "$GITHUB_OUTPUT"
+        printf 'Dataset audit exit code: %s\n' "$code"
+        exit "$code"
