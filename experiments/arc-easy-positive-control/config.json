@@ -1,0 +1,34 @@
+{
+  "data_url": "https://huggingface.co/datasets/allenai/ai2_arc/resolve/210d026faf9955653af8916fad021475a3f00453/ARC-Easy/test-00000-of-00001.parquet",
+  "data_sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177",
+  "adapter_commit": "1b2eab0d2a3d1e1dff2e53d190fe2cb3f6bdb57b",
+  "versions": {
+    "benchmark-integrity-scanner": "0.1.1",
+    "benchmark-integrity-lm-eval": "0.1.0",
+    "lm-eval": "0.4.13",
+    "numpy": "2.6.0",
+    "pyarrow": "25.0.1",
+    "datasets": "5.2.0"
+  },
+  "core_sha256": "167af37a4b29a8cc8168028b1cddefa4c32b7b6d79a6bed20e5cde33d7cd8f1d",
+  "adapter_sha256": "d7544fc75a8f73d6e1ca7dfcb641d75e08694a8132434a8fff795993aa06467f",
+  "n": 2376,
+  "arm_bp": [
+    100,
+    250,
+    500
+  ],
+  "reps": 200,
+  "null_reps": 400,
+  "injection_seed": 20261229,
+  "seed": 17,
+  "resamples": 2000,
+  "endpoint": "length_window",
+  "rule": "unrounded lift_ci95[0] > 0",
+  "replay_reps": [
+    0,
+    99,
+    199
+  ],
+  "extra_null_replay": 399
+}
